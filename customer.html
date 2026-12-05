@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#F5F0E6" />
+    <title>دورك — احصل على رقمك</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Reem+Kufi:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="global.css" />
+    <link rel="stylesheet" href="customer.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23E5482D'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23F5F0E6' font-family='monospace' font-weight='700'%3ED%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body class="customer-page">
+    <a class="skip-link" href="#mainContent">تخطَّ إلى المحتوى</a>
+    <header class="cust-header">
+      <div class="cust-header__inner">
+        <div class="cust-brand">
+          <span class="cust-brand__logo" id="placeLogo" aria-hidden="true"
+            >د</span
+          >
+          <div class="cust-brand__text">
+            <strong id="placeName">جاري التحميل...</strong>
+            <small id="placeSub">دورك · تذكرة الانتظار</small>
+          </div>
+        </div>
+        <div class="cust-header__actions">
+          <button
+            class="cust-icon-btn"
+            id="seniorToggle"
+            aria-pressed="false"
+            aria-label="تفعيل وضع كبار السن"
+            title="وضع كبار السن"
+          >
+            <span aria-hidden="true">👁</span>
+            <span class="cust-icon-btn__label">كبار السن</span>
+          </button>
+          <button
+            class="cust-icon-btn"
+            id="voiceToggle"
+            aria-pressed="false"
+            aria-label="تفعيل القراءة الصوتية"
+            title="قراءة صوتية"
+          >
+            <span aria-hidden="true">🔊</span>
+            <span class="cust-icon-btn__label">صوت</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="cust-boot" id="bootLoader" role="status" aria-live="polite">
+      <div class="cust-boot__ticket">
+        <div class="cust-boot__perf"></div>
+        <div class="loader" aria-hidden="true"></div>
+        <p>جارٍ تجهيز طابورك...</p>
+      </div>
+    </div>
+    <section class="cust-error" id="bootError" hidden>
+      <div class="cust-error__card">
+        <div class="cust-error__icon" aria-hidden="true">⚠️</div>
+        <h2>تعذّر فتح صفحة المكان</h2>
+        <p id="bootErrorMsg">تأكد من مسح رمز QR الصحيح أو حاول لاحقًا.</p>
+        <button
+          class="btn btn--ink btn--lg btn--block"
+          onclick="window.location.reload()"
+        >
+          إعادة المحاولة
+        </button>
+      </div>
+    </section>
+    <main id="mainContent" class="cust-main" hidden>
+      <section
+        class="cust-step"
+        id="stepSelectService"
+        aria-labelledby="stepSelectTitle"
+      >
+        <div class="cust-step__head">
+          <span class="cust-step__counter">الخطوة 1 من 2</span>
+          <h1 id="stepSelectTitle" class="cust-step__title">اختر الخدمة</h1>
+          <p class="cust-step__sub" id="stepSelectSub">
+            اختر الخدمة التي جئت من أجلها.
+          </p>
+        </div>
+        <div class="cust-services" id="servicesList" role="list"></div>
+        <div class="cust-empty" id="servicesEmpty" hidden>
+          <p>لا توجد خدمات متاحة حاليًا لهذا المكان.</p>
+        </div>
+      </section>
+      <section
+        class="cust-step"
+        id="stepDetails"
+        aria-labelledby="stepDetailsTitle"
+        hidden
+      >
+        <div class="cust-step__head">
+          <button
+            class="cust-back"
+            id="backToServices"
+            aria-label="رجوع لاختيار الخدمة"
+          >
+            → رجوع
+          </button>
+          <h1 id="stepDetailsTitle" class="cust-step__title">بيانات سريعة</h1>
+          <p class="cust-step__sub">
+            بيانات اختيارية تساعد على النداء. يمكنك تخطيها.
+          </p>
+        </div>
+        <form class="cust-form" id="ticketForm" novalidate>
+          <div class="field">
+            <label for="custName"
+              >الاسم <span class="cust-optional">(اختياري)</span></label
+            >
+            <input
+              type="text"
+              id="custName"
+              name="name"
+              maxlength="60"
+              autocomplete="name"
+              placeholder="مثال: محمد أحمد"
+              inputmode="text"
+            />
+          </div>
+          <div class="field">
+            <label for="custPhone"
+              >رقم الهاتف <span class="cust-optional">(اختياري)</span></label
+            >
+            <input
+              type="tel"
+              id="custPhone"
+              name="phone"
+              maxlength="20"
+              autocomplete="tel"
+              placeholder="01xxxxxxxxx"
+              inputmode="tel"
+              dir="ltr"
+            />
+            <small class="cust-hint"
+              >لن نرسل رسائل. يُستخدم فقط إذا احتجنا النداء.</small
+            >
+          </div>
+          <div class="cust-summary" id="serviceSummary"></div>
+          <button
+            type="submit"
+            class="btn btn--seal btn--lg btn--block cust-submit"
+            id="issueBtn"
+          >
+            احصل على رقمي الآن
+          </button>
+          <button type="button" class="cust-skip" id="skipDetailsBtn">
+            تخطي والمتابعة
+          </button>
+        </form>
+      </section>
+      <section
+        class="cust-step cust-step--ticket"
+        id="stepTicket"
+        aria-labelledby="ticketTitle"
+        hidden
+      >
+        <h1 id="ticketTitle" class="sr-only">تذكرتك</h1>
+        <article class="big-ticket" id="bigTicket" aria-live="polite">
+          <div class="big-ticket__top">
+            <span class="big-ticket__brand">DORAK · دورك</span>
+            <span class="big-ticket__seal">TICKET</span>
+          </div>
+          <div class="big-ticket__body">
+            <span class="big-ticket__label">رقمك في الطابور</span>
+            <div class="big-ticket__number" id="ticketNumber">—</div>
+            <div class="big-ticket__service" id="ticketService">—</div>
+          </div>
+          <div class="big-ticket__perf" aria-hidden="true"></div>
+          <div class="big-ticket__stats">
+            <div class="big-ticket__stat">
+              <span class="big-ticket__stat-label">أمامك</span>
+              <strong class="big-ticket__stat-value" id="ticketAhead">—</strong>
+            </div>
+            <div class="big-ticket__stat">
+              <span class="big-ticket__stat-label">الوقت المتوقع</span>
+              <strong class="big-ticket__stat-value" id="ticketWait">—</strong>
+            </div>
+          </div>
+          <div class="big-ticket__perf" aria-hidden="true"></div>
+          <div class="big-ticket__status" id="ticketStatusBox">
+            <span
+              class="big-ticket__status-dot"
+              id="ticketStatusDot"
+              aria-hidden="true"
+            ></span>
+            <span class="big-ticket__status-text" id="ticketStatusText"
+              >في الانتظار</span
+            >
+          </div>
+        </article>
+        <div class="cust-progress" id="progressWrap" aria-hidden="true">
+          <div class="cust-progress__bar" id="progressBar"></div>
+        </div>
+        <div class="cust-alert" id="nearAlert" hidden role="alert">
+          <div class="cust-alert__icon" aria-hidden="true">🔔</div>
+          <div class="cust-alert__text">
+            <strong>اقترب دورك!</strong>
+            <span>توجّه إلى المكان الآن.</span>
+          </div>
+        </div>
+        <div class="cust-called" id="calledBox" hidden role="alert">
+          <div class="cust-called__pulse" aria-hidden="true"></div>
+          <div class="cust-called__content">
+            <span class="cust-called__label">تم نداء رقمك</span>
+            <strong class="cust-called__number" id="calledNumber">—</strong>
+            <span class="cust-called__hint"
+              >توجّه للاستقبال أو الخدمة الآن.</span
+            >
+          </div>
+        </div>
+        <div class="cust-ticket-actions">
+          <button class="btn btn--outline btn--block" id="refreshBtn">
+            تحديث الحالة
+          </button>
+          <button class="btn btn--ghost btn--block" id="cancelTicketBtn">
+            إلغاء التذكرة
+          </button>
+        </div>
+        <p class="cust-disclaimer">
+          ⏱ الوقت المتوقع تقديري وليس موعدًا مضمونًا. حدّث الصفحة لمتابعة أحدث
+          حالة.
+        </p>
+      </section>
+      <section
+        class="cust-step cust-step--done"
+        id="stepDone"
+        aria-labelledby="doneTitle"
+        hidden
+      >
+        <div class="cust-done">
+          <div class="cust-done__mark" aria-hidden="true">✓</div>
+          <h1 id="doneTitle">انتهت خدمتك</h1>
+          <p>شكرًا لاستخدامك دورك. نتمنى لك يومًا سعيدًا.</p>
+          <button class="btn btn--ink btn--lg" id="newTicketBtn">
+            تذكرة جديدة
+          </button>
+        </div>
+      </section>
+      <section
+        class="cust-step cust-step--done"
+        id="stepCancelled"
+        aria-labelledby="cancelTitle"
+        hidden
+      >
+        <div class="cust-done cust-done--cancel">
+          <div class="cust-done__mark" aria-hidden="true">✕</div>
+          <h1 id="cancelTitle">تم إلغاء التذكرة</h1>
+          <p>يمكنك إصدار تذكرة جديدة في أي وقت.</p>
+          <button class="btn btn--ink btn--lg" id="newTicketBtn2">
+            تذكرة جديدة
+          </button>
+        </div>
+      </section>
+    </main>
+    <button class="cust-help-fab" id="helpFab" hidden aria-label="مساعدة صوتية">
+      <span aria-hidden="true">؟</span>
+    </button>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+      defer
+    ></script>
+    <script src="config.js"></script>
+    <script src="ui.js"></script>
+    <script src="firebase.js" type="module"></script>
+    <script src="queue.js"></script>
+    <script src="customer.js"></script>
+  </body>
+</html>

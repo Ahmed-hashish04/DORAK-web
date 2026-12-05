@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F5F0E6" />
+    <title>DORAK — دورك | إدارة الطوابير بذكاء</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Reem+Kufi:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="global.css" />
+    <link rel="stylesheet" href="landing.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23E5482D'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23F5F0E6' font-family='monospace' font-weight='700'%3ED%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body class="landing-page">
+    <header class="lp-header" id="lpHeader">
+      <div class="lp-container lp-header__inner">
+        <a
+          href="index.html"
+          class="lp-brand"
+          aria-label="دورك - الصفحة الرئيسية"
+        >
+          <span class="lp-brand__mark" aria-hidden="true">D</span>
+          <span class="lp-brand__text"
+            >دورك <span class="lp-brand__latin">DORAK</span></span
+          >
+        </a>
+        <nav class="lp-nav" aria-label="التنقل الرئيسي">
+          <a href="#features">المميزات</a>
+          <a href="#how">كيف يعمل</a>
+          <a href="#audience">لمن؟</a>
+          <a href="#accessibility">سهولة الوصول</a>
+        </nav>
+        <div class="lp-header__actions">
+          <a href="staff.html" class="lp-btn lp-btn--ghost">دخول الموظفين</a>
+          <a href="admin.html" class="lp-btn lp-btn--seal">لوحة الإدارة</a>
+        </div>
+        <button
+          class="lp-menu-toggle"
+          id="lpMenuToggle"
+          aria-label="فتح القائمة"
+          aria-expanded="false"
+          aria-controls="lpMobileNav"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="lp-mobile-nav" id="lpMobileNav" aria-label="قائمة الجوال">
+        <a href="#features">المميزات</a>
+        <a href="#how">كيف يعمل</a>
+        <a href="#audience">لمن؟</a>
+        <a href="#accessibility">سهولة الوصول</a>
+        <a href="staff.html" class="lp-btn lp-btn--ghost">دخول الموظفين</a>
+        <a href="admin.html" class="lp-btn lp-btn--seal">لوحة الإدارة</a>
+      </nav>
+    </header>
+    <main>
+      <section class="lp-hero" aria-labelledby="heroTitle">
+        <div class="lp-container lp-hero__grid">
+          <div class="lp-hero__content">
+            <span class="lp-eyebrow" data-reveal>نظام الطوابير الإلكتروني</span>
+            <h1 id="heroTitle" class="lp-hero__title" data-reveal>
+              لا تقف في الطابور.<br />
+              <span class="lp-hero__accent">خُد رقمك وامشي.</span>
+            </h1>
+            <p class="lp-hero__lead" data-reveal>
+              DORAK يحوّل الانتظار إلى تجربة رقمية: العميل يمسح QR، يستلم تذكرة
+              إلكترونية، ويعرف دوره والوقت المتوقع — بدون ورق، وبدون نداء
+              عشوائي.
+            </p>
+            <div class="lp-hero__cta" data-reveal>
+              <a
+                href="customer.html?demo=1"
+                class="lp-btn lp-btn--seal lp-btn--lg"
+                id="heroTryBtn"
+              >
+                جرّب تجربة العميل
+                <span class="lp-btn__arrow" aria-hidden="true">←</span>
+              </a>
+              <a href="#how" class="lp-btn lp-btn--outline lp-btn--lg"
+                >شاهد كيف يعمل</a
+              >
+            </div>
+            <ul class="lp-hero__points" data-reveal aria-label="نقاط سريعة">
+              <li>
+                <span class="lp-dot lp-dot--success"></span> بدون تطبيق أو حساب
+              </li>
+              <li><span class="lp-dot lp-dot--amber"></span> تنبيه قبل دورك</li>
+              <li>
+                <span class="lp-dot lp-dot--blue"></span> شاشة نداء احترافية
+              </li>
+            </ul>
+          </div>
+          <div class="lp-hero__visual" data-reveal>
+            <div class="ticket-card" id="heroTicket" aria-hidden="true">
+              <div class="ticket-card__top">
+                <span class="ticket-card__brand">DORAK · دورك</span>
+                <span class="ticket-card__seal">TICKET</span>
+              </div>
+              <div class="ticket-card__main">
+                <span class="ticket-card__label">رقم الانتظار</span>
+                <span class="ticket-card__number" id="heroTicketNumber"
+                  >A-024</span
+                >
+                <span class="ticket-card__service">كشف د. أحمد</span>
+              </div>
+              <div class="ticket-card__perf" aria-hidden="true"></div>
+              <div class="ticket-card__bottom">
+                <div>
+                  <span class="ticket-card__meta-label">أمامك</span>
+                  <strong class="ticket-card__meta-value">3 أشخاص</strong>
+                </div>
+                <div>
+                  <span class="ticket-card__meta-label">الوقت المتوقع</span>
+                  <strong class="ticket-card__meta-value">~12 د</strong>
+                </div>
+              </div>
+              <div class="ticket-card__glow" aria-hidden="true"></div>
+            </div>
+            <div class="lp-hero__ring" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="lp-hero__bg" aria-hidden="true">
+          <span class="lp-hero__bg-line"></span>
+          <span class="lp-hero__bg-line"></span>
+          <span class="lp-hero__bg-line"></span>
+        </div>
+      </section>
+      <section class="lp-strip" aria-label="القطاعات">
+        <div class="lp-container lp-strip__inner">
+          <span>العيادات الطبية</span>
+          <span>معامل التحاليل</span>
+          <span>المستشفيات</span>
+          <span>مراكز الخدمات</span>
+          <span>الشركات</span>
+        </div>
+      </section>
+      <section class="lp-section" id="features" aria-labelledby="featuresTitle">
+        <div class="lp-container">
+          <header class="lp-section__head">
+            <span class="lp-eyebrow">المميزات</span>
+            <h2 id="featuresTitle" class="lp-section__title">
+              كل ما تحتاجه لإدارة الانتظار — في مكان واحد
+            </h2>
+          </header>
+          <div class="lp-features">
+            <article class="lp-feature" data-reveal>
+              <div class="lp-feature__icon lp-feature__icon--seal">QR</div>
+              <h3>تذكرة بمسح واحد</h3>
+              <p>
+                العميل يمسح QR المكان أو الخدمة، يختار الخدمة، ويستلم رقمه فورًا
+                دون تسجيل.
+              </p>
+            </article>
+            <article class="lp-feature" data-reveal>
+              <div class="lp-feature__icon lp-feature__icon--blue">⚡</div>
+              <h3>تحديث لحظي</h3>
+              <p>
+                الطابور والشاشة والتذكرة تتحدّث في نفس اللحظة عبر Firebase
+                Realtime.
+              </p>
+            </article>
+            <article class="lp-feature" data-reveal>
+              <div class="lp-feature__icon lp-feature__icon--success">⏱</div>
+              <h3>وقت انتظار ذكي</h3>
+              <p>
+                تقدير مدة الانتظار يعتمد على متوسط الخدمة الفعلي وعدد الخدمات
+                النشطة، لا على العدد فقط.
+              </p>
+            </article>
+            <article class="lp-feature" data-reveal>
+              <div class="lp-feature__icon lp-feature__icon--amber">🔔</div>
+              <h3>تنبيه قبل دورك</h3>
+              <p>
+                تنبيه بصري وصوتي عند اقتراب دورك داخل الصفحة، مع اهتزاز على
+                الأجهزة المدعومة.
+              </p>
+            </article>
+            <article class="lp-feature" data-reveal>
+              <div class="lp-feature__icon lp-feature__icon--ink">👁</div>
+              <h3>وضع كبار السن</h3>
+              <p>
+                واجهة مبسطة بخطوط كبيرة وتباين قوي وقارئ شاشة — سهلة لمن لا يجيد
+                التكنولوجيا.
+              </p>
+            </article>
+            <article class="lp-feature" data-reveal>
+              <div class="lp-feature__icon lp-feature__icon--blue">📊</div>
+              <h3>تقارير وحوكمة</h3>
+              <p>
+                سجل عمليات، متوسط انتظار، حالات تخطي وإلغاء، وصلاحيات لكل دور.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section
+        class="lp-section lp-section--paper"
+        id="how"
+        aria-labelledby="howTitle"
+      >
+        <div class="lp-container">
+          <header class="lp-section__head">
+            <span class="lp-eyebrow">كيف يعمل</span>
+            <h2 id="howTitle" class="lp-section__title">
+              ثلاث خطوات من المسح إلى النداء
+            </h2>
+          </header>
+          <ol class="lp-steps">
+            <li class="lp-step" data-reveal>
+              <span class="lp-step__num">01</span>
+              <h3>امسح QR</h3>
+              <p>الكاميرا تفتح صفحة المكان مباشرة، تشاهد الخدمات المتاحة.</p>
+            </li>
+            <li class="lp-step" data-reveal>
+              <span class="lp-step__num">02</span>
+              <h3>اختر الخدمة واحصل على رقمك</h3>
+              <p>تذكرة إلكترونية فورية برقم واضح وترتيبك في الطابور.</p>
+            </li>
+            <li class="lp-step" data-reveal>
+              <span class="lp-step__num">03</span>
+              <h3>تابع دورك حتى النداء</h3>
+              <p>عدد الأشخاص أمامك، الوقت المتوقع، وتنبيه قبل دورك.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section class="lp-section" id="audience" aria-labelledby="audienceTitle">
+        <div class="lp-container">
+          <header class="lp-section__head">
+            <span class="lp-eyebrow">لمن؟</span>
+            <h2 id="audienceTitle" class="lp-section__title">
+              مصمّم لكل من يستقبل عملاء
+            </h2>
+          </header>
+          <div class="lp-audience">
+            <div class="lp-audience__card" data-reveal>
+              <h3>العميل</h3>
+              <ul>
+                <li>بدون تطبيق أو حساب</li>
+                <li>تذكرة إلكترونية</li>
+                <li>متابعة الدور والوقت</li>
+              </ul>
+            </div>
+            <div class="lp-audience__card" data-reveal>
+              <h3>الاستقبال</h3>
+              <ul>
+                <li>تذاكر يدوية</li>
+                <li>نفس الطابور ونفس الترقيم</li>
+                <li>طباعة عند الحاجة</li>
+              </ul>
+            </div>
+            <div class="lp-audience__card" data-reveal>
+              <h3>الطبيب / الموظف</h3>
+              <ul>
+                <li>استدعاء التالي</li>
+                <li>إعادة نداء وتخطي</li>
+                <li>بدء وإنهاء الخدمة</li>
+              </ul>
+            </div>
+            <div class="lp-audience__card" data-reveal>
+              <h3>المدير</h3>
+              <ul>
+                <li>إدارة الفريق والخدمات</li>
+                <li>تقارير وإحصائيات</li>
+                <li>إعدادات وهوية</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="lp-section lp-section--ink"
+        id="accessibility"
+        aria-labelledby="accessTitle"
+      >
+        <div class="lp-container lp-access">
+          <div class="lp-access__content">
+            <span class="lp-eyebrow lp-eyebrow--light">سهولة الوصول</span>
+            <h2
+              id="accessTitle"
+              class="lp-section__title lp-section__title--light"
+            >
+              الانتظار حق للجميع — بما فيهم من لا يستخدم التكنولوجيا
+            </h2>
+            <p class="lp-access__lead">
+              وضع كبار السن ليس إضافة تجميلية. خطوط كبيرة، تباين قوي، أزرار
+              بمساحات لمس مريحة، دعم قارئ الشاشة، وقراءة التعليمات صوتيًا.
+            </p>
+            <a
+              href="customer.html?demo=1&senior=1"
+              class="lp-btn lp-btn--seal lp-btn--lg"
+              >جرّب وضع كبار السن</a
+            >
+          </div>
+          <div class="lp-access__visual" data-reveal>
+            <div class="senior-preview" aria-hidden="true">
+              <div class="senior-preview__row">
+                <span class="senior-preview__label">رقمك</span>
+                <span class="senior-preview__num">25</span>
+              </div>
+              <div class="senior-preview__msg">متبقي أمامك شخصان</div>
+              <div class="senior-preview__btn">
+                اقترب دورك — توجّه للاستقبال
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lp-cta" aria-labelledby="ctaTitle">
+        <div class="lp-container lp-cta__inner">
+          <h2 id="ctaTitle">جاهز تنقل مكانك إلى الانتظار الذكي؟</h2>
+          <p>ابدأ من لوحة الإدارة أو جرّب تجربة العميل الآن.</p>
+          <div class="lp-cta__actions">
+            <a href="admin.html" class="lp-btn lp-btn--seal lp-btn--lg"
+              >لوحة الإدارة</a
+            >
+            <a
+              href="customer.html?demo=1"
+              class="lp-btn lp-btn--outline lp-btn--lg"
+              >تجربة العميل</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="lp-footer">
+      <div class="lp-container lp-footer__inner">
+        <span class="lp-brand__text"
+          >دورك <span class="lp-brand__latin">DORAK</span></span
+        >
+        <p>© <span id="lpYear"></span> DORAK. جميع الحقوق محفوظة.</p>
+        <nav class="lp-footer__links" aria-label="روابط الفوتر">
+          <a href="staff.html">الموظفون</a>
+          <a href="admin.html">الإدارة</a>
+          <a href="display.html">شاشة الانتظار</a>
+        </nav>
+      </div>
+    </footer>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+      defer
+    ></script>
+    <script src="config.js" defer></script>
+    <script src="ui.js" defer></script>
+    <script src="firebase.js" defer></script>
+    <script type="module" src="landing.js" defer></script>
+  </body>
+</html>

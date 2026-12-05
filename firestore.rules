@@ -1,0 +1,62 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() { return request.auth != null; }
+    function userDoc() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function userRole() { return isSignedIn() ? userDoc().role : null; }
+    function userTenant() { return isSignedIn() ? userDoc().tenantId : null; }
+    function userActive() { return isSignedIn() && userDoc().active != false; }
+    function isSuperAdmin() { return isSignedIn() && userRole() == 'super_admin'; }
+    function isOwner() { return isSignedIn() && userActive() && userRole() == 'owner'; }
+    function isManager() { return isSignedIn() && userActive() && userRole() == 'manager'; }
+    function isStaff() { return isSignedIn() && userActive() && userRole() == 'staff'; }
+    function isDoctor() { return isSignedIn() && userActive() && userRole() == 'doctor'; }
+    function belongsToTenant(tenantId) { return isSignedIn() && userActive() && userTenant() == tenantId; }
+    function canManageTenant(tenantId) { return isSuperAdmin() || (belongsToTenant(tenantId) && (isOwner() || isManager())); }
+    function isTicketStatusValid(status) { return status in ['waiting', 'called', 'in_service', 'completed', 'skipped', 'cancelled']; }
+
+    match /users/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || (userActive() && (isOwner() || isManager() || isSuperAdmin()) && resource.data.tenantId == userTenant()));
+      allow update: if isSignedIn() && request.auth.uid == uid && request.resource.data.role == resource.data.role && request.resource.data.tenantId == resource.data.tenantId && request.resource.data.active == resource.data.active;
+      allow update: if isSignedIn() && userActive() && (isOwner() || isManager() || isSuperAdmin()) && (isSuperAdmin() || (resource.data.tenantId == userTenant() && resource.data.role != 'super_admin'));
+      allow create: if isSignedIn() && userActive() && (isSuperAdmin() || ((isOwner() || isManager()) && request.resource.data.tenantId == userTenant() && request.resource.data.role != 'super_admin'));
+      allow delete: if isSignedIn() && (isOwner() || isSuperAdmin()) && (isSuperAdmin() || resource.data.tenantId == userTenant());
+    }
+
+    match /tenants/{tenantId} {
+      allow read: if true;
+      allow create: if isSignedIn() && isSuperAdmin();
+      allow update: if isSignedIn() && userActive() && (isSuperAdmin() || (tenantId == userTenant() && (isOwner() || isManager())));
+      allow delete: if isSignedIn() && isSuperAdmin();
+
+      match /services/{serviceId} {
+        allow read: if resource.data.active == true || (isSignedIn() && belongsToTenant(tenantId));
+        allow create, update, delete: if isSignedIn() && userActive() && (isSuperAdmin() || (tenantId == userTenant() && (isOwner() || isManager())));
+      }
+
+      match /counters/{counterId} {
+        allow read: if isSignedIn() && belongsToTenant(tenantId);
+        allow write: if isSignedIn() && belongsToTenant(tenantId) && request.resource.data.keys().hasAll(['lastNumber', 'dayKey', 'serviceId']) && request.resource.data.lastNumber is int && request.resource.data.lastNumber > 0;
+      }
+
+      match /tickets/{ticketId} {
+        allow read: if (isSignedIn() && belongsToTenant(tenantId)) || true;
+        allow create: if (request.auth == null && request.resource.data.status == 'waiting' && request.resource.data.source == 'qr' && request.resource.data.keys().hasAll(['tenantId', 'serviceId', 'number', 'displayNumber', 'status', 'source', 'dayKey']) && request.resource.data.name is string && request.resource.data.name.size() <= 60 && (request.resource.data.phone == null || request.resource.data.phone.size() <= 20)) || (isSignedIn() && belongsToTenant(tenantId) && (isOwner() || isManager() || isStaff() || isDoctor()) && request.resource.data.status == 'waiting' && request.resource.data.keys().hasAll(['tenantId', 'serviceId', 'number', 'displayNumber', 'status', 'source', 'dayKey']));
+        allow update: if isSignedIn() && belongsToTenant(tenantId) && (isOwner() || isManager() || isStaff() || isDoctor()) && request.resource.data.tenantId == resource.data.tenantId && request.resource.data.serviceId == resource.data.serviceId && request.resource.data.number == resource.data.number && isTicketStatusValid(request.resource.data.status);
+        allow delete: if isSignedIn() && belongsToTenant(tenantId) && (isOwner() || isManager() || isSuperAdmin());
+      }
+
+      match /audit_logs/{logId} {
+        allow read: if isSignedIn() && belongsToTenant(tenantId) && (isOwner() || isManager() || isSuperAdmin());
+        allow create: if isSignedIn() && belongsToTenant(tenantId);
+        allow update, delete: if isSignedIn() && isSuperAdmin();
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

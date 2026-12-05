@@ -1,0 +1,38 @@
+{
+    "hosting": {
+      "public": ".",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**",
+        "**/*.md",
+        "README.md",
+        "firestore.rules",
+        "firestore.indexes.json"
+      ],
+      "rewrites": [
+        { "source": "/staff", "destination": "/staff.html" },
+        { "source": "/admin", "destination": "/admin.html" },
+        { "source": "/display", "destination": "/display.html" },
+        { "source": "/customer", "destination": "/customer.html" }
+      ],
+      "headers": [
+        {
+          "source": "**/*.@(js|css)",
+          "headers": [
+            { "key": "Cache-Control", "value": "public, max-age=3600" }
+          ]
+        },
+        {
+          "source": "**/*.html",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache" }
+          ]
+        }
+      ]
+    },
+    "firestore": {
+      "rules": "firestore.rules",
+      "indexes": "firestore.indexes.json"
+    }
+  }

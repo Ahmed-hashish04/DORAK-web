@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1C1B19" />
+  <title>دورك — شاشة الانتظار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="display.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231C1B19'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23F5F0E6' font-family='monospace' font-weight='700'%3ED%3C/text%3E%3C/svg%3E" />
+</head>
+<body class="display-page">
+  <section class="display-setup" id="displaySetup" hidden>
+    <div class="display-setup__card">
+      <h1>إعداد شاشة العرض</h1>
+      <p>أدخل معرّف المكان (tenantId) لعرض الطابور.</p>
+      <form id="setupForm">
+        <input type="text" id="setupTenantId" placeholder="مثال: clinic_nour" dir="ltr" required />
+        <button type="submit" class="btn btn--seal btn--lg">تشغيل</button>
+      </form>
+      <p class="display-setup__hint">يمكنك أيضًا فتح الرابط: <code>display.html?t=TENANT_ID</code></p>
+    </div>
+  </section>
+  <div class="display-boot" id="displayBoot">
+    <div class="loader"></div>
+    <p>جارٍ الاتصال...</p>
+  </div>
+  <section class="display-error" id="displayError" hidden>
+    <div class="display-error__card">
+      <span class="display-error__icon">⚠️</span>
+      <h1>تعذّر الاتصال</h1>
+      <p id="displayErrorMsg">تأكد من معرّف المكان واتصال الإنترنت.</p>
+      <button class="btn btn--seal btn--lg" onclick="window.location.reload()">إعادة المحاولة</button>
+    </div>
+  </section>
+  <main class="display-main" id="displayMain" hidden>
+    <header class="display-header">
+      <div class="display-header__brand">
+        <span class="display-header__logo" id="displayLogo">D</span>
+        <span class="display-header__name" id="displayPlaceName">—</span>
+      </div>
+      <div class="display-header__clock" id="displayClock">—</div>
+    </header>
+    <section class="display-hero" aria-live="polite" aria-atomic="true">
+      <div class="display-hero__label">الرقم المستدعى الآن</div>
+      <div class="display-hero__number" id="displayCurrentNumber">—</div>
+      <div class="display-hero__service" id="displayCurrentService">—</div>
+      <div class="display-hero__counter" id="displayCurrentCounter"></div>
+    </section>
+    <section class="display-next">
+      <div class="display-next__head"><span class="display-next__title">التالي</span></div>
+      <div class="display-next__grid" id="displayNextGrid"></div>
+    </section>
+    <footer class="display-footer">
+      <div class="display-footer__info"><span class="display-footer__dot"></span><span id="displayStatus">متصل · التحديث لحظي</span></div>
+      <div class="display-footer__hint">يرجى التوجه عند سماع النداء</div>
+    </footer>
+    <div class="display-overlay" id="displayOverlay" hidden>
+      <div class="display-overlay__inner">
+        <div class="display-overlay__label">نُداء</div>
+        <div class="display-overlay__number" id="overlayNumber">—</div>
+        <div class="display-overlay__service" id="overlayService">—</div>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="config.js"></script>
+  <script src="ui.js"></script>
+  <script src="firebase.js" type="module"></script>
+  <script src="queue.js"></script>
+  <script src="display.js"></script>
+</body>
+</html>
