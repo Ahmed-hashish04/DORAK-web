@@ -17,7 +17,29 @@
     const $ = (id) => document.getElementById(id);
     const el = {};
   
-    function init() { cacheDom(); bindAuth(); bindSidebar(); bindGlobal(); }
+    function init() { 
+      cacheDom(); 
+      bindSidebar(); 
+      bindGlobal(); 
+      
+      // ننتظر لحد ما Firebase يخلص تحميل عشان نربط زرار الدخول (حل مشكلة الريفريش)
+      let retries = 0;
+      const waitForFirebase = setInterval(() => {
+        if (window.DorakFirebase && window.DorakFirebase.ready) {
+          clearInterval(waitForFirebase);
+          if (!el.loginForm.dataset.bound) {
+            el.loginForm.dataset.bound = "true";
+            bindAuth();
+          }
+        } else if (retries++ > 50) { // استنى 5 ثواني كحد أقصى
+          clearInterval(waitForFirebase);
+          if (el.loginError) {
+            el.loginError.textContent = "تعذر الاتصال بالسيرفر. يرجى تحديث الصفحة.";
+            el.loginError.hidden = false;
+          }
+        }
+      }, 100);
+    }
   
     function cacheDom() {
       el.authScreen = $("authScreen"); el.dashApp = $("dashApp");
@@ -42,7 +64,7 @@
   
     function bindAuth() {
       el.loginForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
+        e.preventDefault(); // منع ريفريش الصفحة
         el.loginError.hidden = true;
         const email = el.loginEmail.value.trim();
         const password = el.loginPassword.value;

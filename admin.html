@@ -1,210 +1,471 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1C1B19" />
-  <title>دورك — لوحة الإدارة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/global.css" />
-  <link rel="stylesheet" href="css/dashboard.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23E5482D'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23F5F0E6' font-family='monospace' font-weight='700'%3ED%3C/text%3E%3C/svg%3E" />
-</head>
-<body class="dash-page">
-  <a class="skip-link" href="#dashMain">تخطَّ إلى المحتوى</a>
-  <section class="auth-screen" id="authScreen">
-    <div class="auth-card">
-      <div class="auth-brand">
-        <span class="auth-brand__mark">D</span>
-        <div>
-          <strong>دورك · DORAK</strong>
-          <small>لوحة الإدارة</small>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1C1B19" />
+    <title>دورك — لوحة الإدارة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Reem+Kufi:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="global.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23E5482D'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23F5F0E6' font-family='monospace' font-weight='700'%3ED%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body class="dash-page">
+    <a class="skip-link" href="#dashMain">تخطَّ إلى المحتوى</a>
+    <section class="auth-screen" id="authScreen">
+      <div class="auth-card">
+        <div class="auth-brand">
+          <span class="auth-brand__mark">D</span>
+          <div>
+            <strong>دورك · DORAK</strong>
+            <small>لوحة الإدارة</small>
+          </div>
         </div>
+        <h1 class="auth-title">دخول الإدارة</h1>
+        <p class="auth-sub">للمدير ومالك المكان فقط.</p>
+        <form
+          id="loginForm"
+          class="auth-form"
+          onsubmit="return false;"
+          novalidate
+        >
+          <div class="field">
+            <label for="loginEmail">البريد الإلكتروني</label>
+            <input
+              type="email"
+              id="loginEmail"
+              autocomplete="username"
+              required
+              dir="ltr"
+              placeholder="admin@clinic.com"
+            />
+          </div>
+          <div class="field">
+            <label for="loginPassword">كلمة المرور</label>
+            <input
+              type="password"
+              id="loginPassword"
+              autocomplete="current-password"
+              required
+              dir="ltr"
+              placeholder="••••••••"
+            />
+          </div>
+          <div class="auth-error" id="loginError" hidden role="alert"></div>
+          <button
+            type="submit"
+            class="btn btn--seal btn--lg btn--block"
+            id="loginBtn"
+          >
+            دخول
+          </button>
+        </form>
+        <p class="auth-hint">
+          <a href="index.html">→ العودة للصفحة الرئيسية</a>
+        </p>
       </div>
-      <h1 class="auth-title">دخول الإدارة</h1>
-      <p class="auth-sub">للمدير ومالك المكان فقط.</p>
-      <form id="loginForm" class="auth-form" novalidate>
-        <div class="field">
-          <label for="loginEmail">البريد الإلكتروني</label>
-          <input type="email" id="loginEmail" autocomplete="username" required dir="ltr" placeholder="admin@clinic.com" />
+    </section>
+    <div class="dash-app" id="dashApp" hidden>
+      <aside class="dash-sidebar" id="dashSidebar" aria-label="التنقل">
+        <div class="dash-brand">
+          <span class="dash-brand__mark">D</span>
+          <span class="dash-brand__text">دورك <small>ADMIN</small></span>
         </div>
-        <div class="field">
-          <label for="loginPassword">كلمة المرور</label>
-          <input type="password" id="loginPassword" autocomplete="current-password" required dir="ltr" placeholder="••••••••" />
+        <nav class="dash-nav" aria-label="القائمة الرئيسية">
+          <button
+            class="dash-nav__item is-active"
+            data-view="overview"
+            type="button"
+          >
+            <span class="dash-nav__icon">▦</span><span>نظرة عامة</span>
+          </button>
+          <button class="dash-nav__item" data-view="queue" type="button">
+            <span class="dash-nav__icon">📋</span><span>الطوابير</span>
+          </button>
+          <button class="dash-nav__item" data-view="services" type="button">
+            <span class="dash-nav__icon">🗂</span><span>الخدمات</span>
+          </button>
+          <button class="dash-nav__item" data-view="team" type="button">
+            <span class="dash-nav__icon">👥</span><span>الفريق</span>
+          </button>
+          <button class="dash-nav__item" data-view="reports" type="button">
+            <span class="dash-nav__icon">📊</span><span>التقارير</span>
+          </button>
+          <button class="dash-nav__item" data-view="qr" type="button">
+            <span class="dash-nav__icon">▣</span><span>رموز QR</span>
+          </button>
+          <button class="dash-nav__item" data-view="settings" type="button">
+            <span class="dash-nav__icon">⚙</span><span>الإعدادات</span>
+          </button>
+          <button class="dash-nav__item" data-view="audit" type="button">
+            <span class="dash-nav__icon">📜</span><span>سجل العمليات</span>
+          </button>
+        </nav>
+        <div class="dash-user" id="dashUser">
+          <div class="dash-user__avatar" id="userAvatar">—</div>
+          <div class="dash-user__meta">
+            <strong id="userName">—</strong>
+            <small id="userRole">—</small>
+          </div>
+          <button
+            class="dash-user__logout"
+            id="logoutBtn"
+            aria-label="تسجيل الخروج"
+          >
+            ⏻
+          </button>
         </div>
-        <div class="auth-error" id="loginError" hidden role="alert"></div>
-        <button type="submit" class="btn btn--seal btn--lg btn--block" id="loginBtn">دخول</button>
-      </form>
-      <p class="auth-hint"><a href="index.html">→ العودة للصفحة الرئيسية</a></p>
-    </div>
-  </section>
-  <div class="dash-app" id="dashApp" hidden>
-    <aside class="dash-sidebar" id="dashSidebar" aria-label="التنقل">
-      <div class="dash-brand">
-        <span class="dash-brand__mark">D</span>
-        <span class="dash-brand__text">دورك <small>ADMIN</small></span>
-      </div>
-      <nav class="dash-nav" aria-label="القائمة الرئيسية">
-        <button class="dash-nav__item is-active" data-view="overview" type="button"><span class="dash-nav__icon">▦</span><span>نظرة عامة</span></button>
-        <button class="dash-nav__item" data-view="queue" type="button"><span class="dash-nav__icon">📋</span><span>الطوابير</span></button>
-        <button class="dash-nav__item" data-view="services" type="button"><span class="dash-nav__icon">🗂</span><span>الخدمات</span></button>
-        <button class="dash-nav__item" data-view="team" type="button"><span class="dash-nav__icon">👥</span><span>الفريق</span></button>
-        <button class="dash-nav__item" data-view="reports" type="button"><span class="dash-nav__icon">📊</span><span>التقارير</span></button>
-        <button class="dash-nav__item" data-view="qr" type="button"><span class="dash-nav__icon">▣</span><span>رموز QR</span></button>
-        <button class="dash-nav__item" data-view="settings" type="button"><span class="dash-nav__icon">⚙</span><span>الإعدادات</span></button>
-        <button class="dash-nav__item" data-view="audit" type="button"><span class="dash-nav__icon">📜</span><span>سجل العمليات</span></button>
-      </nav>
-      <div class="dash-user" id="dashUser">
-        <div class="dash-user__avatar" id="userAvatar">—</div>
-        <div class="dash-user__meta">
-          <strong id="userName">—</strong>
-          <small id="userRole">—</small>
-        </div>
-        <button class="dash-user__logout" id="logoutBtn" aria-label="تسجيل الخروج">⏻</button>
-      </div>
-    </aside>
-    <main class="dash-main" id="dashMain">
-      <header class="dash-topbar">
-        <button class="dash-topbar__menu" id="sidebarToggle" aria-label="فتح القائمة">☰</button>
-        <div class="dash-topbar__place">
-          <strong id="tenantName">—</strong>
-          <span class="dash-topbar__dot" aria-hidden="true"></span>
-          <span class="dash-topbar__status" id="connectionStatus">متصل</span>
-        </div>
-        <div class="dash-topbar__actions">
-          <a href="display.html" target="_blank" class="btn btn--ghost"><span aria-hidden="true">📺</span> شاشة العرض</a>
-        </div>
-      </header>
-      <div class="dash-content" id="dashContent">
-        <section class="dash-view" data-view="overview" aria-labelledby="vOverviewTitle">
-          <div class="dash-view__head">
-            <div>
-              <h1 id="vOverviewTitle">نظرة عامة</h1>
-              <p class="dash-view__sub">حالة المكان اليوم في لمحة واحدة.</p>
-            </div>
-            <div class="dash-view__actions"><button class="btn btn--outline" id="refreshOverview">تحديث</button></div>
+      </aside>
+      <main class="dash-main" id="dashMain">
+        <header class="dash-topbar">
+          <button
+            class="dash-topbar__menu"
+            id="sidebarToggle"
+            aria-label="فتح القائمة"
+          >
+            ☰
+          </button>
+          <div class="dash-topbar__place">
+            <strong id="tenantName">—</strong>
+            <span class="dash-topbar__dot" aria-hidden="true"></span>
+            <span class="dash-topbar__status" id="connectionStatus">متصل</span>
           </div>
-          <div class="stat-grid" id="adminStats"></div>
-          <div class="dash-grid dash-grid--2">
-            <div class="dash-panel"><h2 class="dash-panel__title">الطوابير الآن</h2><div id="overviewQueues" class="overview-queues"></div></div>
-            <div class="dash-panel"><h2 class="dash-panel__title">نشاط الساعة</h2><div class="hourly-chart" id="hourlyChart"></div></div>
+          <div class="dash-topbar__actions">
+            <a href="display.html" target="_blank" class="btn btn--ghost"
+              ><span aria-hidden="true">📺</span> شاشة العرض</a
+            >
           </div>
-        </section>
-        <section class="dash-view" data-view="queue" aria-labelledby="vQueueTitle" hidden>
-          <div class="dash-view__head">
-            <div><h1 id="vQueueTitle">الطوابير</h1><p class="dash-view__sub">متابعة وإدارة كل الخدمات.</p></div>
-            <div class="dash-view__actions"><select class="dash-select" id="adminQueueFilter" aria-label="تصفية"><option value="">كل الخدمات</option></select></div>
-          </div>
-          <div class="queue-columns">
-            <div class="queue-col"><header class="queue-col__head"><h2>المنتظرون <span class="queue-count" id="adminWaitingCount">0</span></h2></header><div class="queue-list" id="adminWaitingList"></div></div>
-            <div class="queue-col"><header class="queue-col__head"><h2>الجاري <span class="queue-count queue-count--blue" id="adminCalledCount">0</span></h2></header><div class="queue-list" id="adminCalledList"></div></div>
-            <div class="queue-col"><header class="queue-col__head"><h2>قيد الخدمة <span class="queue-count queue-count--green" id="adminServiceCount">0</span></h2></header><div class="queue-list" id="adminServiceList"></div></div>
-          </div>
-        </section>
-        <section class="dash-view" data-view="services" aria-labelledby="vServicesTitle" hidden>
-          <div class="dash-view__head">
-            <div><h1 id="vServicesTitle">الخدمات</h1><p class="dash-view__sub">أضف خدمات، اضبط مدة الخدمة وعدد الكاونترات.</p></div>
-            <div class="dash-view__actions"><button class="btn btn--seal" id="addServiceBtn">+ خدمة جديدة</button></div>
-          </div>
-          <div class="dash-panel">
-            <div class="dash-table-wrap">
-              <table class="dash-table" aria-label="الخدمات">
-                <thead><tr><th>الاسم</th><th>البادئة</th><th>مدة الخدمة</th><th>كاونترات</th><th>الحالة</th><th>إجراءات</th></tr></thead>
-                <tbody id="servicesTable"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-        <section class="dash-view" data-view="team" aria-labelledby="vTeamTitle" hidden>
-          <div class="dash-view__head">
-            <div><h1 id="vTeamTitle">الفريق</h1><p class="dash-view__sub">إدارة الموظفين والأدوار والصلاحيات.</p></div>
-            <div class="dash-view__actions"><button class="btn btn--seal" id="inviteUserBtn">+ دعوة عضو</button></div>
-          </div>
-          <div class="dash-panel">
-            <div class="dash-table-wrap">
-              <table class="dash-table" aria-label="الفريق">
-                <thead><tr><th>الاسم</th><th>البريد</th><th>الدور</th><th>الحالة</th><th>إجراءات</th></tr></thead>
-                <tbody id="teamTable"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-        <section class="dash-view" data-view="reports" aria-labelledby="vReportsTitle" hidden>
-          <div class="dash-view__head">
-            <div><h1 id="vReportsTitle">التقارير</h1><p class="dash-view__sub">أداء الانتظار والخدمة اليوم.</p></div>
-            <div class="dash-view__actions">
-              <select class="dash-select" id="reportRange" aria-label="المدى"><option value="today">اليوم</option><option value="week">آخر 7 أيام</option><option value="month">آخر 30 يوم</option></select>
-              <button class="btn btn--outline" id="exportReportBtn">تصدير CSV</button>
-            </div>
-          </div>
-          <div class="stat-grid" id="reportStats"></div>
-          <div class="dash-grid dash-grid--2">
-            <div class="dash-panel">
-              <h2 class="dash-panel__title">حسب الخدمة</h2>
-              <div class="dash-table-wrap">
-                <table class="dash-table" aria-label="تقرير الخدمات"><thead><tr><th>الخدمة</th><th>مرّوا</th><th>انتظار (متوسط)</th><th>خدمة (متوسط)</th></tr></thead><tbody id="reportByService"></tbody></table>
+        </header>
+        <div class="dash-content" id="dashContent">
+          <section
+            class="dash-view"
+            data-view="overview"
+            aria-labelledby="vOverviewTitle"
+          >
+            <div class="dash-view__head">
+              <div>
+                <h1 id="vOverviewTitle">نظرة عامة</h1>
+                <p class="dash-view__sub">حالة المكان اليوم في لمحة واحدة.</p>
+              </div>
+              <div class="dash-view__actions">
+                <button class="btn btn--outline" id="refreshOverview">
+                  تحديث
+                </button>
               </div>
             </div>
-            <div class="dash-panel"><h2 class="dash-panel__title">حالات التذاكر</h2><div id="statusBreakdown" class="status-breakdown"></div></div>
-          </div>
-        </section>
-        <section class="dash-view" data-view="qr" aria-labelledby="vQrTitle" hidden>
-          <div class="dash-view__head">
-            <div><h1 id="vQrTitle">رموز QR</h1><p class="dash-view__sub">اطبع رمزًا لكل خدمة أو للمكان كاملًا.</p></div>
-            <div class="dash-view__actions"><button class="btn btn--outline" id="printQrBtn">🖨 طباعة الكل</button></div>
-          </div>
-          <div class="qr-grid" id="qrGrid"></div>
-        </section>
-        <section class="dash-view" data-view="settings" aria-labelledby="vSettingsTitle" hidden>
-          <div class="dash-view__head">
-            <div><h1 id="vSettingsTitle">الإعدادات</h1><p class="dash-view__sub">هوية المكان، ساعات العمل، والإعدادات العامة.</p></div>
-          </div>
-          <div class="dash-grid dash-grid--2">
-            <div class="dash-panel">
-              <h2 class="dash-panel__title">هوية المكان</h2>
-              <form id="settingsForm" class="dash-form">
-                <div class="field"><label for="setPlaceName">اسم المكان</label><input type="text" id="setPlaceName" maxlength="80" /></div>
-                <div class="field"><label for="setTenantId">معرّف المكان (tenantId)</label><input type="text" id="setTenantId" dir="ltr" disabled /></div>
-                <button type="submit" class="btn btn--seal">حفظ</button>
-              </form>
+            <div class="stat-grid" id="adminStats"></div>
+            <div class="dash-grid dash-grid--2">
+              <div class="dash-panel">
+                <h2 class="dash-panel__title">الطوابير الآن</h2>
+                <div id="overviewQueues" class="overview-queues"></div>
+              </div>
+              <div class="dash-panel">
+                <h2 class="dash-panel__title">نشاط الساعة</h2>
+                <div class="hourly-chart" id="hourlyChart"></div>
+              </div>
+            </div>
+          </section>
+          <section
+            class="dash-view"
+            data-view="queue"
+            aria-labelledby="vQueueTitle"
+            hidden
+          >
+            <div class="dash-view__head">
+              <div>
+                <h1 id="vQueueTitle">الطوابير</h1>
+                <p class="dash-view__sub">متابعة وإدارة كل الخدمات.</p>
+              </div>
+              <div class="dash-view__actions">
+                <select
+                  class="dash-select"
+                  id="adminQueueFilter"
+                  aria-label="تصفية"
+                >
+                  <option value="">كل الخدمات</option>
+                </select>
+              </div>
+            </div>
+            <div class="queue-columns">
+              <div class="queue-col">
+                <header class="queue-col__head">
+                  <h2>
+                    المنتظرون
+                    <span class="queue-count" id="adminWaitingCount">0</span>
+                  </h2>
+                </header>
+                <div class="queue-list" id="adminWaitingList"></div>
+              </div>
+              <div class="queue-col">
+                <header class="queue-col__head">
+                  <h2>
+                    الجاري
+                    <span
+                      class="queue-count queue-count--blue"
+                      id="adminCalledCount"
+                      >0</span
+                    >
+                  </h2>
+                </header>
+                <div class="queue-list" id="adminCalledList"></div>
+              </div>
+              <div class="queue-col">
+                <header class="queue-col__head">
+                  <h2>
+                    قيد الخدمة
+                    <span
+                      class="queue-count queue-count--green"
+                      id="adminServiceCount"
+                      >0</span
+                    >
+                  </h2>
+                </header>
+                <div class="queue-list" id="adminServiceList"></div>
+              </div>
+            </div>
+          </section>
+          <section
+            class="dash-view"
+            data-view="services"
+            aria-labelledby="vServicesTitle"
+            hidden
+          >
+            <div class="dash-view__head">
+              <div>
+                <h1 id="vServicesTitle">الخدمات</h1>
+                <p class="dash-view__sub">
+                  أضف خدمات، اضبط مدة الخدمة وعدد الكاونترات.
+                </p>
+              </div>
+              <div class="dash-view__actions">
+                <button class="btn btn--seal" id="addServiceBtn">
+                  + خدمة جديدة
+                </button>
+              </div>
             </div>
             <div class="dash-panel">
-              <h2 class="dash-panel__title">ساعات العمل</h2>
-              <form id="hoursForm" class="dash-form">
-                <div class="field"><label for="openHour">يفتح</label><input type="time" id="openHour" value="09:00" /></div>
-                <div class="field"><label for="closeHour">يغلق</label><input type="time" id="closeHour" value="21:00" /></div>
-                <button type="submit" class="btn btn--seal">حفظ</button>
-              </form>
+              <div class="dash-table-wrap">
+                <table class="dash-table" aria-label="الخدمات">
+                  <thead>
+                    <tr>
+                      <th>الاسم</th>
+                      <th>البادئة</th>
+                      <th>مدة الخدمة</th>
+                      <th>كاونترات</th>
+                      <th>الحالة</th>
+                      <th>إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="servicesTable"></tbody>
+                </table>
+              </div>
             </div>
-          </div>
-        </section>
-        <section class="dash-view" data-view="audit" aria-labelledby="vAuditTitle" hidden>
-          <div class="dash-view__head">
-            <div><h1 id="vAuditTitle">سجل العمليات</h1><p class="dash-view__sub">آخر 100 عملية على الطوابير والحسابات.</p></div>
-            <div class="dash-view__actions"><button class="btn btn--outline" id="refreshAudit">تحديث</button></div>
-          </div>
-          <div class="dash-panel">
-            <div class="dash-table-wrap">
-              <table class="dash-table" aria-label="سجل العمليات">
-                <thead><tr><th>النوع</th><th>الوصف</th><th>بواسطة</th><th>الوقت</th></tr></thead>
-                <tbody id="auditTable"></tbody>
-              </table>
+          </section>
+          <section
+            class="dash-view"
+            data-view="team"
+            aria-labelledby="vTeamTitle"
+            hidden
+          >
+            <div class="dash-view__head">
+              <div>
+                <h1 id="vTeamTitle">الفريق</h1>
+                <p class="dash-view__sub">
+                  إدارة الموظفين والأدوار والصلاحيات.
+                </p>
+              </div>
+              <div class="dash-view__actions">
+                <button class="btn btn--seal" id="inviteUserBtn">
+                  + دعوة عضو
+                </button>
+              </div>
             </div>
-          </div>
-        </section>
-      </div>
-    </main>
-    <div class="dash-backdrop" id="sidebarBackdrop" hidden></div>
-  </div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="config.js"></script>
-  <script src="ui.js"></script>
-  <script src="firebase.js" type="module"></script>
-  <script src="auth.js"></script>
-  <script src="queue.js"></script>
-  <script src="analytics.js"></script>
-  <script src="admin.js"></script>
-</body>
+            <div class="dash-panel">
+              <div class="dash-table-wrap">
+                <table class="dash-table" aria-label="الفريق">
+                  <thead>
+                    <tr>
+                      <th>الاسم</th>
+                      <th>البريد</th>
+                      <th>الدور</th>
+                      <th>الحالة</th>
+                      <th>إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="teamTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+          <section
+            class="dash-view"
+            data-view="reports"
+            aria-labelledby="vReportsTitle"
+            hidden
+          >
+            <div class="dash-view__head">
+              <div>
+                <h1 id="vReportsTitle">التقارير</h1>
+                <p class="dash-view__sub">أداء الانتظار والخدمة اليوم.</p>
+              </div>
+              <div class="dash-view__actions">
+                <select class="dash-select" id="reportRange" aria-label="المدى">
+                  <option value="today">اليوم</option>
+                  <option value="week">آخر 7 أيام</option>
+                  <option value="month">آخر 30 يوم</option>
+                </select>
+                <button class="btn btn--outline" id="exportReportBtn">
+                  تصدير CSV
+                </button>
+              </div>
+            </div>
+            <div class="stat-grid" id="reportStats"></div>
+            <div class="dash-grid dash-grid--2">
+              <div class="dash-panel">
+                <h2 class="dash-panel__title">حسب الخدمة</h2>
+                <div class="dash-table-wrap">
+                  <table class="dash-table" aria-label="تقرير الخدمات">
+                    <thead>
+                      <tr>
+                        <th>الخدمة</th>
+                        <th>مرّوا</th>
+                        <th>انتظار (متوسط)</th>
+                        <th>خدمة (متوسط)</th>
+                      </tr>
+                    </thead>
+                    <tbody id="reportByService"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="dash-panel">
+                <h2 class="dash-panel__title">حالات التذاكر</h2>
+                <div id="statusBreakdown" class="status-breakdown"></div>
+              </div>
+            </div>
+          </section>
+          <section
+            class="dash-view"
+            data-view="qr"
+            aria-labelledby="vQrTitle"
+            hidden
+          >
+            <div class="dash-view__head">
+              <div>
+                <h1 id="vQrTitle">رموز QR</h1>
+                <p class="dash-view__sub">
+                  اطبع رمزًا لكل خدمة أو للمكان كاملًا.
+                </p>
+              </div>
+              <div class="dash-view__actions">
+                <button class="btn btn--outline" id="printQrBtn">
+                  🖨 طباعة الكل
+                </button>
+              </div>
+            </div>
+            <div class="qr-grid" id="qrGrid"></div>
+          </section>
+          <section
+            class="dash-view"
+            data-view="settings"
+            aria-labelledby="vSettingsTitle"
+            hidden
+          >
+            <div class="dash-view__head">
+              <div>
+                <h1 id="vSettingsTitle">الإعدادات</h1>
+                <p class="dash-view__sub">
+                  هوية المكان، ساعات العمل، والإعدادات العامة.
+                </p>
+              </div>
+            </div>
+            <div class="dash-grid dash-grid--2">
+              <div class="dash-panel">
+                <h2 class="dash-panel__title">هوية المكان</h2>
+                <form id="settingsForm" class="dash-form">
+                  <div class="field">
+                    <label for="setPlaceName">اسم المكان</label
+                    ><input type="text" id="setPlaceName" maxlength="80" />
+                  </div>
+                  <div class="field">
+                    <label for="setTenantId">معرّف المكان (tenantId)</label
+                    ><input type="text" id="setTenantId" dir="ltr" disabled />
+                  </div>
+                  <button type="submit" class="btn btn--seal">حفظ</button>
+                </form>
+              </div>
+              <div class="dash-panel">
+                <h2 class="dash-panel__title">ساعات العمل</h2>
+                <form id="hoursForm" class="dash-form">
+                  <div class="field">
+                    <label for="openHour">يفتح</label
+                    ><input type="time" id="openHour" value="09:00" />
+                  </div>
+                  <div class="field">
+                    <label for="closeHour">يغلق</label
+                    ><input type="time" id="closeHour" value="21:00" />
+                  </div>
+                  <button type="submit" class="btn btn--seal">حفظ</button>
+                </form>
+              </div>
+            </div>
+          </section>
+          <section
+            class="dash-view"
+            data-view="audit"
+            aria-labelledby="vAuditTitle"
+            hidden
+          >
+            <div class="dash-view__head">
+              <div>
+                <h1 id="vAuditTitle">سجل العمليات</h1>
+                <p class="dash-view__sub">
+                  آخر 100 عملية على الطوابير والحسابات.
+                </p>
+              </div>
+              <div class="dash-view__actions">
+                <button class="btn btn--outline" id="refreshAudit">
+                  تحديث
+                </button>
+              </div>
+            </div>
+            <div class="dash-panel">
+              <div class="dash-table-wrap">
+                <table class="dash-table" aria-label="سجل العمليات">
+                  <thead>
+                    <tr>
+                      <th>النوع</th>
+                      <th>الوصف</th>
+                      <th>بواسطة</th>
+                      <th>الوقت</th>
+                    </tr>
+                  </thead>
+                  <tbody id="auditTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+      <div class="dash-backdrop" id="sidebarBackdrop" hidden></div>
+    </div>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+      defer
+    ></script>
+    <script src="config.js"></script>
+    <script src="ui.js"></script>
+    <script src="firebase.js" type="module"></script>
+    <script src="auth.js"></script>
+    <script src="queue.js"></script>
+    <script src="analytics.js"></script>
+    <script src="admin.js"></script>
+  </body>
 </html>
