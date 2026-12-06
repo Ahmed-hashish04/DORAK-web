@@ -5,8 +5,16 @@
 
    (function () {
     "use strict";
-    const D = window.DORAK || {};
-    const U = window.DorakUtils || {};
+  
+    // قراءة وقت الاستخدام مش وقت التحميل
+    const D = new Proxy({}, { get: (_, k) => (window.DORAK || {})[k] });
+    const U = new Proxy({}, { get: (_, k) => (window.DorakUtils || {})[k] });
+  
+    const KEY_SENIOR = () => D.STORAGE_KEYS?.SENIOR_MODE || "dorak_senior_mode";
+    const KEY_MOTION = () => D.STORAGE_KEYS?.REDUCE_MOTION || "dorak_reduce_motion";
+    const getStored = (k) => { try { return U.getStored ? U.getStored(k) : localStorage.getItem(k); } catch (_) { return null; } };
+    const setStored = (k, v) => { try { if (U.setStored) U.setStored(k, v); else localStorage.setItem(k, v); } catch (_) {} };
+    const escHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   
     function ensureToastStack() {
       let stack = document.querySelector(".toast-stack");
@@ -49,6 +57,7 @@
       h.className = "modal__title";
       h.textContent = title;
       const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
       closeBtn.className = "modal__close";
       closeBtn.setAttribute("aria-label", "إغلاق");
       closeBtn.textContent = "✕";
@@ -63,8 +72,22 @@
       foot.className = "modal__foot";
       foot.style.cssText = "display:flex;gap:8px;justify-content:flex-end;margin-top:24px;flex-wrap:wrap;";
   
+      let closed = false;
+      function close() {
+        if (closed) return;
+        closed = true;
+        document.removeEventListener("keydown", onKey);
+        backdrop.classList.remove("is-open");
+        setTimeout(() => {
+          backdrop.remove();
+          if (typeof onClose === "function") onClose();
+        }, 240);
+      }
+      function onKey(e) { if (e.key === "Escape") close(); }
+  
       actions.forEach((a) => {
         const b = document.createElement("button");
+        b.type = "button";
         b.className = "btn " + (a.className || "btn--ink");
         b.textContent = a.label;
         b.addEventListener("click", () => { if (typeof a.onClick === "function") a.onClick({ close }); });
@@ -76,26 +99,16 @@
       document.body.appendChild(backdrop);
       requestAnimationFrame(() => backdrop.classList.add("is-open"));
   
-      function close() {
-        backdrop.classList.remove("is-open");
-        setTimeout(() => {
-          backdrop.remove();
-          if (typeof onClose === "function") onClose();
-        }, 240);
-      }
-  
       closeBtn.addEventListener("click", close);
       backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
-      document.addEventListener("keydown", function esc(e) {
-        if (e.key === "Escape") { close(); document.removeEventListener("keydown", esc); }
-      });
+      document.addEventListener("keydown", onKey);
       return { close, backdrop, modal, body };
     }
   
-    function isSeniorMode() { return U.getStored && U.getStored(D.STORAGE_KEYS?.SENIOR_MODE) === "1"; }
+    function isSeniorMode() { return getStored(KEY_SENIOR()) === "1"; }
     function setSeniorMode(on) {
       document.body.classList.toggle("senior-mode", !!on);
-      U.setStored && U.setStored(D.STORAGE_KEYS?.SENIOR_MODE || "dorak_senior_mode", on ? "1" : "0");
+      setStored(KEY_SENIOR(), on ? "1" : "0");
       document.documentElement.setAttribute("data-senior", on ? "1" : "0");
       window.dispatchEvent(new CustomEvent("dorak:senior-mode", { detail: { on: !!on } }));
     }
@@ -107,10 +120,10 @@
     }
   
     function prefersReducedMotion() {
-      const stored = U.getStored && U.getStored(D.STORAGE_KEYS?.REDUCE_MOTION);
+      const stored = getStored(KEY_MOTION());
       if (stored === "1") return true;
       if (stored === "0") return false;
-      return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     }
     function applyMotionPreference() {
       const reduce = prefersReducedMotion();
@@ -123,7 +136,7 @@
       return reduce;
     }
     function setReduceMotion(on) {
-      U.setStored && U.setStored(D.STORAGE_KEYS?.REDUCE_MOTION || "dorak_reduce_motion", on ? "1" : "0");
+      setStored(KEY_MOTION(), on ? "1" : "0");
       applyMotionPreference();
       toast(on ? "تم تقليل الحركة" : "تم تفعيل الحركة", "success");
     }
@@ -132,20 +145,26 @@
       const wrap = document.createElement("div");
       wrap.className = "empty-state";
       wrap.innerHTML = `
-        <div class="empty-state__icon" aria-hidden="true">${U.escapeHtml ? U.escapeHtml(icon) : icon}</div>
-        <div class="empty-state__title">${U.escapeHtml ? U.escapeHtml(title) : title}</div>
-        <div class="empty-state__text">${U.escapeHtml ? U.escapeHtml(text) : text}</div>
+        <div class="empty-state__icon" aria-hidden="true">${escHtml(icon)}</div>
+        <div class="empty-state__title">${escHtml(title)}</div>
+        <div class="empty-state__text">${escHtml(text)}</div>
       `;
       return wrap;
     }
+  
+    // إصلاح: لو اتنادى busy مرتين ما نحفظش نص "جارٍ..." كنص أصلي
     function setBusy(btn, busy, busyText = "جارٍ...") {
       if (!btn) return;
       if (busy) {
-        btn.dataset.originalText = btn.textContent;
+        if (!btn.dataset.busy) {
+          btn.dataset.originalText = btn.textContent;
+          btn.dataset.busy = "1";
+        }
         btn.textContent = busyText;
         btn.disabled = true;
       } else {
-        btn.textContent = btn.dataset.originalText || btn.textContent;
+        if (btn.dataset.originalText) btn.textContent = btn.dataset.originalText;
+        delete btn.dataset.busy;
         btn.disabled = false;
       }
     }
@@ -206,15 +225,18 @@
       return d.toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
     }
     function param(name, fallback = null) {
-      const url = new URL(window.location.href);
-      const v = url.searchParams.get(name);
-      return v == null ? fallback : v;
+      try {
+        const v = new URL(window.location.href).searchParams.get(name);
+        return v == null ? fallback : v;
+      } catch (_) { return fallback; }
     }
     function setParam(name, value) {
-      const url = new URL(window.location.href);
-      if (value == null) url.searchParams.delete(name);
-      else url.searchParams.set(name, value);
-      window.history.replaceState({}, "", url.toString());
+      try {
+        const url = new URL(window.location.href);
+        if (value == null) url.searchParams.delete(name);
+        else url.searchParams.set(name, value);
+        window.history.replaceState({}, "", url.toString());
+      } catch (_) {}
     }
   
     function init() {

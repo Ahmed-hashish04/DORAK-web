@@ -38,6 +38,7 @@
           <button
             class="cust-icon-btn"
             id="seniorToggle"
+            type="button"
             aria-pressed="false"
             aria-label="تفعيل وضع كبار السن"
             title="وضع كبار السن"
@@ -48,6 +49,7 @@
           <button
             class="cust-icon-btn"
             id="voiceToggle"
+            type="button"
             aria-pressed="false"
             aria-label="تفعيل القراءة الصوتية"
             title="قراءة صوتية"
@@ -72,6 +74,7 @@
         <p id="bootErrorMsg">تأكد من مسح رمز QR الصحيح أو حاول لاحقًا.</p>
         <button
           class="btn btn--ink btn--lg btn--block"
+          type="button"
           onclick="window.location.reload()"
         >
           إعادة المحاولة
@@ -106,6 +109,7 @@
           <button
             class="cust-back"
             id="backToServices"
+            type="button"
             aria-label="رجوع لاختيار الخدمة"
           >
             → رجوع
@@ -115,7 +119,14 @@
             بيانات اختيارية تساعد على النداء. يمكنك تخطيها.
           </p>
         </div>
-        <form class="cust-form" id="ticketForm" novalidate>
+        <form
+          class="cust-form"
+          id="ticketForm"
+          action="javascript:void(0)"
+          method="post"
+          onsubmit="event.preventDefault(); return false;"
+          novalidate
+        >
           <div class="field">
             <label for="custName"
               >الاسم <span class="cust-optional">(اختياري)</span></label
@@ -221,61 +232,3 @@
             >
           </div>
         </div>
-        <div class="cust-ticket-actions">
-          <button class="btn btn--outline btn--block" id="refreshBtn">
-            تحديث الحالة
-          </button>
-          <button class="btn btn--ghost btn--block" id="cancelTicketBtn">
-            إلغاء التذكرة
-          </button>
-        </div>
-        <p class="cust-disclaimer">
-          ⏱ الوقت المتوقع تقديري وليس موعدًا مضمونًا. حدّث الصفحة لمتابعة أحدث
-          حالة.
-        </p>
-      </section>
-      <section
-        class="cust-step cust-step--done"
-        id="stepDone"
-        aria-labelledby="doneTitle"
-        hidden
-      >
-        <div class="cust-done">
-          <div class="cust-done__mark" aria-hidden="true">✓</div>
-          <h1 id="doneTitle">انتهت خدمتك</h1>
-          <p>شكرًا لاستخدامك دورك. نتمنى لك يومًا سعيدًا.</p>
-          <button class="btn btn--ink btn--lg" id="newTicketBtn">
-            تذكرة جديدة
-          </button>
-        </div>
-      </section>
-      <section
-        class="cust-step cust-step--done"
-        id="stepCancelled"
-        aria-labelledby="cancelTitle"
-        hidden
-      >
-        <div class="cust-done cust-done--cancel">
-          <div class="cust-done__mark" aria-hidden="true">✕</div>
-          <h1 id="cancelTitle">تم إلغاء التذكرة</h1>
-          <p>يمكنك إصدار تذكرة جديدة في أي وقت.</p>
-          <button class="btn btn--ink btn--lg" id="newTicketBtn2">
-            تذكرة جديدة
-          </button>
-        </div>
-      </section>
-    </main>
-    <button class="cust-help-fab" id="helpFab" hidden aria-label="مساعدة صوتية">
-      <span aria-hidden="true">؟</span>
-    </button>
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
-      defer
-    ></script>
-    <script src="config.js"></script>
-    <script src="ui.js"></script>
-    <script src="firebase.js" type="module"></script>
-    <script src="queue.js"></script>
-    <script src="customer.js"></script>
-  </body>
-</html>
